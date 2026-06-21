@@ -3,7 +3,6 @@ import { Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
@@ -34,15 +33,27 @@ export default function HomeScreen() {
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+          {/* <ThemedText type="title" style={styles.title}>
+            Welcome to&nbsp;Gotha
+          </ThemedText> */}
+          <ThemedText type="title" style={styles.title}> 
+            
+            गोठा युगावर आपले स्वागत आहे
           </ThemedText>
         </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
 
+        <ThemedView style={styles.aboutSection}>
+          <ThemedText type="titleSmall" style={styles.aboutTitle}>
+            About Us
+          </ThemedText>
+          <ThemedText type="body" style={styles.aboutText}>
+            Gotha empowers farmers and traders with a trusted cattle trading platform.
+            Cattle trading is vital for rural economies because it supports livelihoods,
+            strengthens food supply chains, and helps farmers get fair value for their herds.
+          </ThemedText>
+        </ThemedView>
+{/* 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
             title="Try editing"
@@ -53,7 +64,7 @@ export default function HomeScreen() {
             title="Fresh start"
             hint={<ThemedText type="code">npm run reset-project</ThemedText>}
           />
-        </ThemedView>
+        </ThemedView> */}
 
         {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
@@ -87,6 +98,20 @@ const styles = StyleSheet.create({
   },
   code: {
     textTransform: 'uppercase',
+  },
+  aboutSection: {
+    alignSelf: 'stretch',
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.four,
+    borderRadius: Spacing.four,
+    gap: Spacing.two,
+  },
+  aboutTitle: {
+    textAlign: 'center',
+  },
+  aboutText: {
+    lineHeight: 22,
+    textAlign: 'center',
   },
   stepContainer: {
     gap: Spacing.three,

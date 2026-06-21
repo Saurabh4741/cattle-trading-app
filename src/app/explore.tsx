@@ -1,15 +1,92 @@
-import { Image } from 'expo-image';
-import { SymbolView } from 'expo-symbols';
-import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ExternalLink } from '@/components/external-link';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Collapsible } from '@/components/ui/collapsible';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+
+interface Animal {
+  id: string;
+  name: string;
+  type: 'Cow' | 'Buffalo';
+  breed: string;
+  age: number;
+  weight: number;
+  price: number;
+  location: string;
+  description: string;
+}
+
+const cattleData: Animal[] = [
+  {
+    id: '1',
+    name: 'Gauri',
+    type: 'Cow',
+    breed: 'Holstein Friesian',
+    age: 4,
+    weight: 550,
+    price: 75000,
+    location: 'Haryana',
+    description: 'High milk-yielding dairy cow',
+  },
+  {
+    id: '2',
+    name: 'Rajesh',
+    type: 'Buffalo',
+    breed: 'Murrah',
+    age: 5,
+    weight: 650,
+    price: 95000,
+    location: 'Punjab',
+    description: 'Strong working buffalo, excellent for farming',
+  },
+  {
+    id: '3',
+    name: 'Priya',
+    type: 'Cow',
+    breed: 'Gir',
+    age: 3,
+    weight: 480,
+    price: 65000,
+    location: 'Gujarat',
+    description: 'Pure Gir breed, good milk production',
+  },
+  {
+    id: '4',
+    name: 'Vikram',
+    type: 'Buffalo',
+    breed: 'Nili-Ravi',
+    age: 6,
+    weight: 700,
+    price: 110000,
+    location: 'Uttar Pradesh',
+    description: 'Premium breed buffalo with excellent genetics',
+  },
+  {
+    id: '5',
+    name: 'Sunita',
+    type: 'Cow',
+    breed: 'Jersey',
+    age: 2,
+    weight: 420,
+    price: 55000,
+    location: 'Rajasthan',
+    description: 'Young jersey cow, ready for breeding',
+  },
+  {
+    id: '6',
+    name: 'Arjun',
+    type: 'Buffalo',
+    breed: 'Surti',
+    age: 4,
+    weight: 600,
+    price: 85000,
+    location: 'Maharashtra',
+    description: 'Good quality buffalo for dairy or farm work',
+  },
+];
 
 export default function TabTwoScreen() {
   const safeAreaInsets = useSafeAreaInsets();
@@ -39,86 +116,77 @@ export default function TabTwoScreen() {
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
         <ThemedView style={styles.titleContainer}>
-          <ThemedText type="subtitle">Explore</ThemedText>
+          <ThemedText type="subtitle">Cattle for Sale</ThemedText>
           <ThemedText style={styles.centerText} themeColor="textSecondary">
-            This starter app includes example{'\n'}code to help you get started.
+            Browse available cows and buffaloes from trusted farmers
           </ThemedText>
-
-          <ExternalLink href="https://docs.expo.dev" asChild>
-            <Pressable style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.linkButton}>
-                <ThemedText type="link">Expo documentation</ThemedText>
-                <SymbolView
-                  tintColor={theme.text}
-                  name={{ ios: 'arrow.up.right.square', android: 'link', web: 'link' }}
-                  size={12}
-                />
-              </ThemedView>
-            </Pressable>
-          </ExternalLink>
         </ThemedView>
 
-        <ThemedView style={styles.sectionsWrapper}>
-          <Collapsible title="File-based routing">
-            <ThemedText type="small">
-              This app has two screens: <ThemedText type="code">src/app/index.tsx</ThemedText> and{' '}
-              <ThemedText type="code">src/app/explore.tsx</ThemedText>
-            </ThemedText>
-            <ThemedText type="small">
-              The layout file in <ThemedText type="code">src/app/_layout.tsx</ThemedText> sets up
-              the tab navigator.
-            </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/router/introduction">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
+        <ThemedView style={styles.listContainer}>
+          {cattleData.map((animal) => (
+            <ThemedView key={animal.id} type="backgroundElement" style={styles.animalCard}>
+              <View style={styles.headerRow}>
+                <ThemedText type="defaultSemiBold" style={styles.animalName}>
+                  {animal.name}
+                </ThemedText>
+                <ThemedText
+                  type="smallBold"
+                  style={[
+                    styles.typeTag,
+                    {
+                      color: animal.type === 'Cow' ? '#8B4513' : '#556B2F',
+                    },
+                  ]}>
+                  {animal.type}
+                </ThemedText>
+              </View>
 
-          <Collapsible title="Android, iOS, and web support">
-            <ThemedView type="backgroundElement" style={styles.collapsibleContent}>
-              <ThemedText type="small">
-                You can open this project on Android, iOS, and the web. To open the web version,
-                press <ThemedText type="smallBold">w</ThemedText> in the terminal running this
-                project.
+              <ThemedText type="small" style={styles.description}>
+                {animal.description}
               </ThemedText>
-              <Image
-                source={require('@/assets/images/tutorial-web.png')}
-                style={styles.imageTutorial}
-              />
+
+              <View style={styles.detailsGrid}>
+                <View style={styles.detailItem}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Breed
+                  </ThemedText>
+                  <ThemedText type="defaultSemiBold">{animal.breed}</ThemedText>
+                </View>
+
+                <View style={styles.detailItem}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Age
+                  </ThemedText>
+                  <ThemedText type="defaultSemiBold">{animal.age} years</ThemedText>
+                </View>
+
+                <View style={styles.detailItem}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Weight
+                  </ThemedText>
+                  <ThemedText type="defaultSemiBold">{animal.weight} kg</ThemedText>
+                </View>
+
+                <View style={styles.detailItem}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Location
+                  </ThemedText>
+                  <ThemedText type="defaultSemiBold">{animal.location}</ThemedText>
+                </View>
+              </View>
+
+              <View style={styles.priceRow}>
+                <ThemedText type="small" themeColor="textSecondary">
+                  Price:
+                </ThemedText>
+                <ThemedText type="subtitle" style={styles.priceText}>
+                  ₹{animal.price.toLocaleString()}
+                </ThemedText>
+              </View>
             </ThemedView>
-          </Collapsible>
-
-          <Collapsible title="Images">
-            <ThemedText type="small">
-              For static images, you can use the <ThemedText type="code">@2x</ThemedText> and{' '}
-              <ThemedText type="code">@3x</ThemedText> suffixes to provide files for different
-              screen densities.
-            </ThemedText>
-            <Image source={require('@/assets/images/react-logo.png')} style={styles.imageReact} />
-            <ExternalLink href="https://reactnative.dev/docs/images">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Light and dark mode components">
-            <ThemedText type="small">
-              This template has light and dark mode support. The{' '}
-              <ThemedText type="code">useColorScheme()</ThemedText> hook lets you inspect what the
-              user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-            </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Animations">
-            <ThemedText type="small">
-              This template includes an example of an animated component. The{' '}
-              <ThemedText type="code">src/components/ui/collapsible.tsx</ThemedText> component uses
-              the powerful <ThemedText type="code">react-native-reanimated</ThemedText> library to
-              animate opening this hint.
-            </ThemedText>
-          </Collapsible>
+          ))}
         </ThemedView>
+
         {Platform.OS === 'web' && <WebBadge />}
       </ThemedView>
     </ScrollView>
@@ -146,35 +214,59 @@ const styles = StyleSheet.create({
   centerText: {
     textAlign: 'center',
   },
-  pressed: {
-    opacity: 0.7,
-  },
-  linkButton: {
-    flexDirection: 'row',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.five,
-    justifyContent: 'center',
-    gap: Spacing.one,
-    alignItems: 'center',
-  },
-  sectionsWrapper: {
-    gap: Spacing.five,
+  listContainer: {
+    gap: Spacing.three,
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
+    paddingBottom: Spacing.four,
   },
-  collapsibleContent: {
-    alignItems: 'center',
-  },
-  imageTutorial: {
-    width: '100%',
-    aspectRatio: 296 / 171,
+  animalCard: {
     borderRadius: Spacing.three,
-    marginTop: Spacing.two,
+    padding: Spacing.four,
+    marginLeft: Spacing.four,
+    marginRight: Spacing.four,
+    gap: Spacing.three,
   },
-  imageReact: {
-    width: 100,
-    height: 100,
-    alignSelf: 'center',
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  animalName: {
+    flex: 1,
+    fontSize: 18,
+  },
+  typeTag: {
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.one,
+    borderRadius: Spacing.two,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+  },
+  description: {
+    fontStyle: 'italic',
+    lineHeight: 18,
+  },
+  detailsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.three,
+    marginVertical: Spacing.one,
+  },
+  detailItem: {
+    flex: 1,
+    minWidth: '45%',
+    gap: Spacing.one,
+  },
+  priceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: Spacing.three,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(0, 0, 0, 0.1)',
+  },
+  priceText: {
+    color: '#2E7D32',
   },
 });
