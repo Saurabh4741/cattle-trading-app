@@ -1,5 +1,6 @@
 import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedIcon } from '@/components/animated-icon';
@@ -40,6 +41,11 @@ export default function HomeScreen() {
             
             गोठा युगावर आपले स्वागत आहे
           </ThemedText>
+          <Pressable style={styles.loginButton} onPress={() => router.push('/login')}>
+            <ThemedText type="body" style={styles.loginButtonText}>
+              Go to Login
+            </ThemedText>
+          </Pressable>
         </ThemedView>
 
 
@@ -95,6 +101,16 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
+  },
+  loginButton: {
+    backgroundColor: '#2563eb',
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.two,
+  },
+  loginButtonText: {
+    color: '#ffffff',
+    fontWeight: '600',
   },
   code: {
     textTransform: 'uppercase',
